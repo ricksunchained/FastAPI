@@ -1,0 +1,49 @@
+{
+    "python.terminal.useEnvFile": true,
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports.ruff": "explicit"
+        }
+    },
+    "python.analysis.typeCheckingMode": "basic",
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/.jj": true,
+        "**/.DS_Store": true,
+        "**/Thumbs.db": true,
+        "AllMethods/app/repositories/__init__.py": true,
+        "AllMethods/app/repositories/__pycache__": true,
+        "AllMethods/app/models/__init__.py": true,
+        "AllMethods/app/models/__pycache__": true,
+        "AllMethods/app/database/__init__.py": true,
+        "AllMethods/app/database/__pycache__": true,
+        "AllMethods/app/__pycache__": true,
+        "AllMethods/__pycache__": true,
+        "AllMethods/app/router/__pycache__": true,
+        "AllMethods/app/router/__init__.py": true,
+        "AllMethods/app/__init__.py": true,
+        "AllMethods/__init__.py": true,
+        "AllMethods/app/service/__init__.py": true,
+        "AllMethods/app/service/__pycache__": true
+    },
+    "hide-files.files": [
+        "AllMethods/app/repositories/__init__.py",
+        "AllMethods/app/repositories/__pycache__",
+        "AllMethods/app/models/__init__.py",
+        "AllMethods/app/models/__pycache__",
+        "AllMethods/app/database/__init__.py",
+        "AllMethods/app/database/__pycache__",
+        "AllMethods/app/__pycache__",
+        "AllMethods/__pycache__",
+        "AllMethods/app/router/__pycache__",
+        "AllMethods/app/router/__init__.py",
+        "AllMethods/app/__init__.py",
+        "AllMethods/__init__.py",
+        "AllMethods/app/service/__init__.py",
+        "AllMethods/app/service/__pycache__"
+    ]
+}

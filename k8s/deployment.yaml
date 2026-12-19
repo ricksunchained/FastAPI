@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: employee-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: employee-api
+  template:
+    metadata:
+      labels:
+        app: employee-api
+    spec:
+      containers:
+        - name: employee-api
+          # The deploy workflow replaces these two placeholders with the real values.
+          image: REGISTRY_NAME.azurecr.io/employee-api:IMAGE_TAG
+          ports:
+            - containerPort: 8000
+          env:
+            # Non-secret settings.
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_NAME
+              value: employees
+            - name: DB_SSL_CA
+              value: /certs/ca.pem
+            # Secret settings come from the Secret named employee-api-db.
+            - name: DB_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: employee-api-db
+                  key: DB_HOST
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: employee-api-db
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: employee-api-db
+                  key: DB_PASSWORD
+          volumeMounts:
+            - name: mysql-ca
+              mountPath: /certs
+              readOnly: true
+          # Traffic is only sent to a copy once this passes.
+          readinessProbe:
+            httpGet:
+              path: /docs
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          # A copy that stops answering is restarted.
+          livenessProbe:
+            httpGet:
+              path: /docs
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: mysql-ca
+          configMap:
+            name: mysql-ca

@@ -1,0 +1,12 @@
+# Secrets and local-only files must never reach the image.
+.env
+.venv
+.vscode
+.git
+.gitignore
+__pycache__
+*.pyc
+.pytest_cache
+Get
+commands.txt
+AllMethods/tests

@@ -1,0 +1,8 @@
+fastapi[standard]
+python-dotenv>=1.0,<2.0
+pymysql>=1.1,<2.0
+# Needed by PyMySQL for MySQL 8 password authentication
+cryptography>=42
+
+# Testing
+pytest>=8.0
